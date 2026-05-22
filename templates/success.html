@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Result</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f3f4f6;
+            padding:40px;
+        }
+
+        .container{
+            width:70%;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#1d4ed8;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:#f8fafc;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:20px;
+            border-left:5px solid #2563eb;
+        }
+
+        h3{
+            color:#111827;
+            margin-bottom:10px;
+        }
+
+        .skill{
+            display:inline-block;
+            background:#2563eb;
+            color:white;
+            padding:8px 12px;
+            margin:5px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+        .missing{
+            background:#dc2626;
+        }
+
+        .score-box{
+            display:flex;
+            justify-content:space-between;
+            margin-top:20px;
+            gap:20px;
+        }
+
+        .score{
+            flex:1;
+            text-align:center;
+            background:#ecfdf5;
+            padding:20px;
+            border-radius:12px;
+            font-size:24px;
+            font-weight:bold;
+            color:#15803d;
+        }
+
+        .match{
+            flex:1;
+            text-align:center;
+            background:#eff6ff;
+            padding:20px;
+            border-radius:12px;
+            font-size:24px;
+            font-weight:bold;
+            color:#1d4ed8;
+        }
+
+        .btn{
+            display:block;
+            width:200px;
+            margin:30px auto 0;
+            text-align:center;
+            background:#2563eb;
+            color:white;
+            padding:12px;
+            border-radius:8px;
+            text-decoration:none;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Resume Analysis Result</h1>
+
+    <div class="card">
+        <h3>Name: {{ name }}</h3>
+        <h3>Email: {{ email }}</h3>
+        <h3>Phone: {{ phone }}</h3>
+        <h3>Education: {{ education }}</h3>
+        <h3>Experience: {{ experience }}</h3>
+    </div>
+
+    <div class="card">
+        <h3>Detected Skills</h3>
+        {% for skill in skills %}
+            <span class="skill">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h3>Missing Skills</h3>
+        {% for skill in missing_skills %}
+            <span class="skill missing">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="score-box">
+        <div class="score">
+            Resume Score <br>
+            {{ score }}%
+        </div>
+
+        <div class="match">
+            Job Match <br>
+            {{ job_match }}%
+        </div>
+    </div>
+
+    <a href="/" class="btn">Analyze Another Resume</a>
+</div>
+
+</body>
+</html>

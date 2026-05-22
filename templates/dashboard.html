@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Candidate Dashboard</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f3f4f6;
+            padding:40px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#1d4ed8;
+            margin-bottom:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+            padding:14px;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+            background:#f8fafc;
+        }
+
+        .top{
+            background:#dcfce7;
+            font-weight:bold;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Candidate Ranking Dashboard</h1>
+
+    <table>
+        <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Skills</th>
+            <th>Resume Score</th>
+            <th>Job Match</th>
+            <th>Experience</th>
+        </tr>
+
+        {% for candidate in candidates %}
+        <tr class="{% if forloop.first %}top{% endif %}">
+            <td>{{ forloop.counter }}</td>
+            <td>{{ candidate.name }}</td>
+            <td>{{ candidate.email }}</td>
+            <td>{{ candidate.extracted_skills }}</td>
+            <td>{{ candidate.score }}%</td>
+            <td>{{ candidate.job_match }}%</td>
+            <td>{{ candidate.experience }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/" class="btn">Analyze New Resume</a>
+
+</div>
+
+</body>
+</html>
